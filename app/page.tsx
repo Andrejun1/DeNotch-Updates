@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { HeroSlider } from '@/components/hero-slider';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
+import { SupportButton } from '@/components/support-button';
 import { formatBytes, formatReleaseDate, getInstallerAsset, getReleaseData, getTotalDownloads } from '@/lib/github';
 import hero1 from './src/image1.webp';
 import hero2 from './src/image2.webp';
@@ -59,6 +60,7 @@ export default async function Home() {
             <div className="rise mt-9 flex flex-wrap justify-center gap-3">
               {downloadButton}
               <Link href="#features" className="button button-quiet">See the features</Link>
+              <SupportButton />
             </div>
             <dl className="stats rise">
               {!error && latest ? <div><dt>Downloads</dt><dd>{totalDownloads.toLocaleString('en-US')}</dd></div> : null}
@@ -97,7 +99,7 @@ export default async function Home() {
             ) : (
               <p className="section-copy mx-auto mt-6">The latest release could not be loaded. Open the download page to try again.</p>
             )}
-            <div className="mt-9">{downloadButton}</div>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">{downloadButton}<SupportButton /></div>
           </div>
         </section>
       </main>

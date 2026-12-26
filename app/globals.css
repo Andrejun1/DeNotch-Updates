@@ -113,6 +113,8 @@ button { font: inherit; }
 .home-title span { background: linear-gradient(90deg, #6ba1ff, #71e2ed, #b79bff, #6ba1ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
 .cta { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 15px 28px; font-size: 14px; font-weight: 700; color: #06101f; background: linear-gradient(90deg, #93c3ff, #71e2ed); animation: pulse 2.6s ease-out infinite; transition: transform 180ms ease; }
 .cta:hover { transform: translateY(-3px) scale(1.03); }
+.matcha { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(143,209,79,.45); border-radius: 999px; padding: 13px 24px; font-size: 14px; font-weight: 700; color: #cdeeb0; background: rgba(143,209,79,.1); transition: transform 180ms ease, background 180ms ease; }
+.matcha:hover { transform: translateY(-3px); background: rgba(143,209,79,.22); }
 .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
 .stats div { min-width: 170px; border: 1px solid var(--line-strong); border-radius: 16px; padding: 16px 24px; background: rgba(255,255,255,.03); }
 .stats dt { color: var(--muted); font-size: 12px; }
