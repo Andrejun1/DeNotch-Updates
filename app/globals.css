@@ -98,3 +98,47 @@ button { font: inherit; }
   .docs-row { grid-template-columns: 1fr; gap: 8px; }
   .docs-row svg { display: none; }
 }
+
+/* Home page */
+.home-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); padding: 40px 0 80px; }
+.aurora { position: absolute; inset: -20% -10% auto; height: 700px; background: radial-gradient(circle at 30% 40%, rgba(72,126,255,.35), transparent 45%), radial-gradient(circle at 70% 35%, rgba(113,226,237,.22), transparent 42%); filter: blur(50px); animation: drift 12s ease-in-out infinite alternate; }
+.swap { position: relative; margin-inline: auto; width: min(960px, 100%); aspect-ratio: 16 / 9; animation: float 7s ease-in-out infinite; }
+.swap img { object-fit: contain; border-radius: 18px; filter: drop-shadow(0 30px 50px rgba(20,70,170,.35)); opacity: 0; transform: scale(.94); transition: opacity 900ms ease, transform 900ms ease; }
+.swap img.is-active { opacity: 1; transform: scale(1); }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.dots button { height: 8px; width: 8px; border: 0; border-radius: 99px; padding: 0; background: var(--line-strong); cursor: pointer; transition: width 300ms ease, background 300ms ease; }
+.dots button.is-active { width: 28px; background: var(--cyan); }
+.gallery { columns: 2; column-gap: 24px; }
+.home-title { margin-top: 40px; font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 700; letter-spacing: -0.065em; line-height: 1; }
+.home-title span { background: linear-gradient(90deg, #6ba1ff, #71e2ed, #b79bff, #6ba1ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+.cta { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 15px 28px; font-size: 14px; font-weight: 700; color: #06101f; background: linear-gradient(90deg, #93c3ff, #71e2ed); animation: pulse 2.6s ease-out infinite; transition: transform 180ms ease; }
+.cta:hover { transform: translateY(-3px) scale(1.03); }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
+.stats div { min-width: 170px; border: 1px solid var(--line-strong); border-radius: 16px; padding: 16px 24px; background: rgba(255,255,255,.03); }
+.stats dt { color: var(--muted); font-size: 12px; }
+.stats dd { margin: 6px 0 0; font-size: 24px; font-weight: 700; }
+.card { break-inside: avoid; margin-bottom: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); transition: border-color 250ms ease, box-shadow 250ms ease; }
+.card:hover { border-color: rgba(107,161,255,.55); box-shadow: 0 20px 60px rgba(40,100,220,.2); }
+.card-media { overflow: hidden; background: linear-gradient(145deg, #132036, #0b0e13); }
+.card-media img { display: block; width: auto; height: auto; max-width: 100%; margin-inline: auto; transition: transform 400ms ease; }
+.card:hover .card-media img { transform: scale(1.03); }
+@media (max-width: 767px) { .gallery { columns: 1; } }
+.card h3 { margin-top: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.035em; }
+.card-text { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.final { border: 1px solid var(--line-strong); border-radius: 28px; padding: 64px 24px; text-align: center; background: radial-gradient(circle at 50% 0, rgba(72,126,255,.28), transparent 65%), var(--surface); }
+.rise { animation: rise 800ms ease both; }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes drift { to { transform: translate(6%, 5%) scale(1.1); } }
+@keyframes shine { to { background-position: 300% 0; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(113,226,237,.5); } 100% { box-shadow: 0 0 0 18px rgba(113,226,237,0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .swap, .home-title span, .cta, .rise, .reveal { animation: none; }
+  .swap img { transition: none; }
+}

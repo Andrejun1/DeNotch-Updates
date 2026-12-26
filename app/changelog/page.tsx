@@ -6,6 +6,8 @@ import { getReleaseData } from '@/lib/github';
 
 export const metadata = { title: 'Changelog' };
 
+export const dynamic = 'force-dynamic';
+
 export default async function ChangelogPage() {
   const { releases, error } = await getReleaseData();
 

@@ -6,6 +6,7 @@ export type ReleaseAsset = {
   name: string;
   size: number;
   downloadUrl: string;
+  downloadCount: number;
 };
 
 export type Release = {
@@ -48,7 +49,7 @@ function normalizeAsset(value: unknown): ReleaseAsset | null {
 
   if (!name || !downloadUrl || size === null) return null;
 
-  return { name, size, downloadUrl };
+  return { name, size, downloadUrl, downloadCount: readNumber(value, 'download_count') ?? 0 };
 }
 
 function normalizeRelease(value: unknown): Release | null {
@@ -68,14 +69,19 @@ function normalizeRelease(value: unknown): Release | null {
   return { id, tagName, name, body, publishedAt, htmlUrl, assets };
 }
 
+const CACHE_TTL_MS = 60_000;
+let cached: { data: ReleaseData; expiresAt: number } | null = null;
+
 export async function getReleaseData(): Promise<ReleaseData> {
+  if (cached && Date.now() < cached.expiresAt) return cached.data;
+
   try {
     const response = await fetch(`${RELEASES_API_URL}?per_page=100`, {
       headers: {
         Accept: 'application/vnd.github+json',
         'User-Agent': 'DeNotch-website',
       },
-      next: { revalidate: 300 },
+      cache: 'no-store',
     });
 
     if (!response.ok) {
@@ -93,7 +99,9 @@ export async function getReleaseData(): Promise<ReleaseData> {
       .filter((release): release is Release => release !== null)
       .sort((first, second) => new Date(second.publishedAt).getTime() - new Date(first.publishedAt).getTime());
 
-    return { releases, error: null };
+    const data: ReleaseData = { releases, error: null };
+    cached = { data, expiresAt: Date.now() + CACHE_TTL_MS };
+    return data;
   } catch {
     return { releases: [], error: 'GitHub is temporarily unavailable. Please try again shortly.' };
   }
@@ -101,6 +109,10 @@ export async function getReleaseData(): Promise<ReleaseData> {
 
 export function getInstallerAsset(release: Release | null): ReleaseAsset | null {
   return release?.assets.find((asset) => asset.name === INSTALLER_ASSET_NAME) ?? null;
+}
+
+export function getTotalDownloads(releases: Release[]): number {
+  return releases.reduce((total, release) => total + (getInstallerAsset(release)?.downloadCount ?? 0), 0);
 }
 
 export function formatBytes(bytes: number): string {

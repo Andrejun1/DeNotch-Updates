@@ -6,6 +6,8 @@ import { GITHUB_REPOSITORY_URL, formatBytes, formatReleaseDate, getInstallerAsse
 
 export const metadata = { title: 'Download' };
 
+export const dynamic = 'force-dynamic';
+
 export default async function DownloadPage() {
   const { releases, error } = await getReleaseData();
   const latest = releases[0] ?? null;
